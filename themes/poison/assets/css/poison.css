@@ -165,6 +165,9 @@ body > .wrapper {
     text-align: center;
     color: green;
 }
+body.dark-theme .newsletters .help-block-for-success {
+    color: #3fb950;
+}
 .newsletters .help-block-for-error {
     display: none;
     margin: 0.25rem 0;
