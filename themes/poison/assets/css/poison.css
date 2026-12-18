@@ -233,6 +233,9 @@ tbody tr:nth-child(odd) th {
 }
 .entries li .published {
     order: 3;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-left: 0.5em;
 }
 .entries li::after {
     background-image: radial-gradient(circle, currentcolor 1px, transparent 1.5px);
