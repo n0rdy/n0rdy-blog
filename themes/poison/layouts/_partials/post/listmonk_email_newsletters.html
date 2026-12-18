@@ -1,5 +1,7 @@
 <hr>
 <div class="newsletters">
+    <div class="help-block-for-success" role="status"></div>
+    <div class="help-block-for-error" role="alert"></div>
     <form method="post" action="{{ .Site.Params.listmonk_host }}/subscription/form">
         <label for="email-subscription-input">{{ .Site.Params.listmonk_subscription_form_text | default "Subscribe to my newsletters" }}</label>
         <input type="email" id="email-subscription-input" name="email" placeholder="Email address" required />
@@ -8,4 +10,50 @@
         <altcha-widget challengeurl="{{ .Site.Params.listmonk_host }}/api/public/captcha/altcha" floating hidelogo hidefooter></altcha-widget>
     </form>
     <script type="module" src="{{ .Site.Params.listmonk_host }}/public/static/altcha.umd.js" async></script>
+    <script>
+      (() => {
+        const successMessage = {{ .Site.Params.listmonk_subscription_success_message | default "Thanks for subscribing" }};
+        const errorMessage = {{ .Site.Params.listmonk_subscription_error_message | default "Sorry, something went wrong. Please, try again" }};
+
+        const container = document.currentScript.parentElement;
+        const form = container.querySelector('form');
+        const button = form.querySelector('button');
+        const successBlock = container.querySelector('.help-block-for-success');
+        const errorBlock = container.querySelector('.help-block-for-error');
+
+        const showError = () => {
+          errorBlock.textContent = errorMessage;
+          errorBlock.classList.add('help-block-show');
+        };
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!customElements.get('altcha-widget')) {
+            showError();
+            return;
+          }
+          const data = new FormData(form);
+          if (!data.get('altcha')) {
+            return;
+          }
+          button.disabled = true;
+          errorBlock.classList.remove('help-block-show');
+          fetch(form.action, {
+            method: 'POST',
+            body: new URLSearchParams(data),
+          }).then((response) => {
+            if (!response.ok) {
+              throw new Error(response.status);
+            }
+            successBlock.textContent = successMessage;
+            successBlock.classList.add('help-block-show');
+            form.classList.add('email-subscription-form-hide');
+          }).catch(() => {
+            showError();
+            button.disabled = false;
+            form.querySelector('altcha-widget').reset();
+          });
+        });
+      })();
+    </script>
 </div>

@@ -159,6 +159,24 @@ body > .wrapper {
     color: gray;
     font-style: italic;
 }
+.newsletters .help-block-for-success {
+    display: none;
+    margin: 0.25rem 0;
+    text-align: center;
+    color: green;
+}
+.newsletters .help-block-for-error {
+    display: none;
+    margin: 0.25rem 0;
+    text-align: center;
+    color: #de0928;
+}
+.newsletters .help-block-show {
+    display: block;
+}
+.newsletters .email-subscription-form-hide {
+    display: none;
+}
 .newsletters form {
     display: flex;
     flex-flow: row wrap;
@@ -226,26 +244,33 @@ tbody tr:nth-child(odd) th {
 }
 
 .entries li {
-    display: flex;
-}
-.entries li .title {
-    order: 1;
-}
-.entries li .published {
-    order: 3;
-    flex-shrink: 0;
-    white-space: nowrap;
-    margin-left: 0.5em;
-}
-.entries li::after {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2em;
+    align-items: end;
+    margin-bottom: 0.4em;
     background-image: radial-gradient(circle, currentcolor 1px, transparent 1.5px);
-    background-position: bottom;
+    background-position: left bottom 0.4em;
     background-size: 1ex 3.5px;
     background-repeat: space no-repeat;
-    content: "";
-    flex-grow: 1;
-    height: 1.1em;
-    order: 2;
+}
+.entries li .title a {
+    background-color: var(--bkg-color);
+    padding-right: 0.5em;
+}
+.entries li .published {
+    padding-left: 0.5em;
+    background-color: var(--bkg-color);
+    white-space: nowrap;
+}
+@media (max-width: 35em) {
+    .entries li {
+        grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 0.8em;
+    }
+    .entries li .published {
+        justify-self: end;
+    }
 }
 .article-toc {
     display: none;

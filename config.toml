@@ -41,6 +41,8 @@ pluralizelisttitles = false
     listmonk_host = "https://mail.n0rdy.foo"
     listmonk_subscription_list_uiid = "3ba79b71-880f-417d-9587-d388b62e0986"
     listmonk_subscription_form_text = "Receive an email once a new post is published"
+    listmonk_subscription_success_message = "You are subscribed =) You will receive an email once a new post is published."
+    listmonk_subscription_error_message = "Something went wrong =( Please, try again later."
 
     github_url = "https://github.com/n0rdy"
     x_url = "https://x.com/_n0rdy_"
