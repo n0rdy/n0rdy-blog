@@ -1,5 +1,11 @@
 <hr>
 <div class="newsletters">
-    <span>{{ .Site.Params.listmonk_subscription_form_text | default "Subscribe to my newsletters" }}</span>
-    <a class="subscribe-button" href="{{ .Site.Params.listmonk_host }}/subscription/form" target="_blank" rel="noopener">Subscribe</a>
+    <form method="post" action="{{ .Site.Params.listmonk_host }}/subscription/form">
+        <label for="email-subscription-input">{{ .Site.Params.listmonk_subscription_form_text | default "Subscribe to my newsletters" }}</label>
+        <input type="email" id="email-subscription-input" name="email" placeholder="Email address" required />
+        <input type="hidden" name="l" value="{{ .Site.Params.listmonk_subscription_list_uiid }}" />
+        <button type="submit">Subscribe</button>
+        <altcha-widget challengeurl="{{ .Site.Params.listmonk_host }}/api/public/captcha/altcha" floating hidelogo hidefooter></altcha-widget>
+    </form>
+    <script type="module" src="{{ .Site.Params.listmonk_host }}/public/static/altcha.umd.js" async></script>
 </div>

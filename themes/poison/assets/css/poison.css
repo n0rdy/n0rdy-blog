@@ -159,24 +159,38 @@ body > .wrapper {
     color: gray;
     font-style: italic;
 }
-.newsletters {
+.newsletters form {
     display: flex;
     flex-flow: row wrap;
     align-items: center;
     justify-content: center;
 }
-.newsletters span {
+.newsletters label {
     margin: 0.25rem 1rem 0.25rem 0;
     text-align: center;
 }
-.newsletters .subscribe-button {
+.newsletters input[type="email"] {
+    margin: 0.25rem 1rem 0.25rem 0;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--text-color);
+    border-radius: 0.25rem;
+}
+.newsletters button {
+    background-color: transparent;
     color: var(--text-color);
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
     border: 1px solid var(--text-color);
+    font-family: inherit;
     font-size: 0.85rem;
-    text-decoration: none;
+    cursor: pointer;
     margin: 0.25rem 0;
+}
+.newsletters altcha-widget {
+    --altcha-color-base: var(--bkg-color);
+    --altcha-color-text: var(--text-color);
+    --altcha-color-border: var(--text-color);
 }
 .tags {
     padding-left: 0em;
