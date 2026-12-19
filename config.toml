@@ -45,7 +45,7 @@ pluralizelisttitles = false
     listmonk_subscription_error_message = "Something went wrong =( Please, try again later."
 
     github_url = "https://github.com/n0rdy"
-    x_url = "https://x.com/_n0rdy_"
+    x_url = "https://x.com/MykoNordy"
     email_url = "mailto:myko.nordy@pm.me"
 
     rss_icon = true
