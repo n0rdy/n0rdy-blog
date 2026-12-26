@@ -105,7 +105,7 @@ Perfect! At this point, I became even more suspicious about the tool Okta used, 
 
 Let's proceed with Java.
 
-*Btw, if you like my blog and don’t want to miss out on new posts, consider subscribing to my newsletter [here](https://mail.n0rdy.foo/subscription/form). You'll receive an email once I publish a new post.*
+*Btw, if you like my blog and don’t want to miss out on new posts, consider subscribing to my newsletter [here](/subscribe/). You'll receive an email once I publish a new post.*
 
 ## Java and Bcrypt
 

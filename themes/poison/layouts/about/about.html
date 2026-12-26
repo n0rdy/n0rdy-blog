@@ -15,7 +15,7 @@
         {{ end }}
     {{ end }}
     {{ if (.Site.Params.listmonk) }}
-        {{ partial "post/listmonk_email_newsletters.html" . }}
+        {{ partial "post/listmonk_email_newsletters.html" (dict "id" "page") }}
     {{ end }}
 </div>
 {{ end }}

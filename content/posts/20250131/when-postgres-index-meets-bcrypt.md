@@ -35,7 +35,7 @@ Despite the failure, that gave me a good clue: it seemed like I could exclude th
 
 I realized that it's time to take a look at the code. If you'd like to follow along, [here](https://github.com/n0rdy/n0rdy-blog-code-samples/tree/main/20250128-postgres-seq-scan-despite-indexing) are the code samples that reproduce the setup we are discussing, check the `README.md` file for how to run instructions.
 
-*Btw, if you like my blog and don’t want to miss out on new posts, consider subscribing to my newsletter [here](https://mail.n0rdy.foo/subscription/form). You'll receive an email once I publish a new post.*
+*Btw, if you like my blog and don’t want to miss out on new posts, consider subscribing to my newsletter [here](/subscribe/). You'll receive an email once I publish a new post.*
 
 ## Browsing the code
 

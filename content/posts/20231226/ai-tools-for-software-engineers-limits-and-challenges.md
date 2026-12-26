@@ -263,7 +263,7 @@ I know there are other issues and challenges with the tools we discussed above, 
 
 I hope this post has triggered some thoughts, and it's more than OK to disagree with some. or all the points above (except the last one, as it's a law) - I'm open to meaningful discussion. As I said at the beginning of the article, there is no message to stop using these tools, but rather to be aware of their limits and use them in a better and more productive way.
 
-As usual, if you liked my post and don’t want to miss out on my future publications, consider subscribing to [my newsletter](https://mail.n0rdy.foo/subscription/form) to stay tuned and get my new posts delivered right to your email inbox.
+As usual, if you liked my post and don’t want to miss out on my future publications, consider subscribing to [my newsletter](/subscribe/) to stay tuned and get my new posts delivered right to your email inbox.
 
 Merry Christmas and a Happy New Year to those who celebrate. See you in 2024!
 

@@ -1,0 +1,27 @@
+{{ $marker := "<!--section-->" }}
+{{ $sections := split (replaceRE `(<h[23][ >])` (printf "%s$1" $marker) .Content) $marker }}
+{{ $total := .Content | plainify | strings.RuneCount }}
+{{ $target := div (mul $total (.Site.Params.listmonk_mid_post_percent | default 30)) 100 }}
+{{ $position := 0 }}
+{{ $best := $total }}
+{{ $length := 0 }}
+{{ range $i, $section := $sections }}
+  {{ if gt $i 0 }}
+    {{ $distance := math.Abs (sub $length $target) }}
+    {{ if lt $distance $best }}
+      {{ $best = $distance }}
+      {{ $position = $i }}
+    {{ end }}
+  {{ end }}
+  {{ $length = add $length ($section | plainify | strings.RuneCount) }}
+{{ end }}
+{{ range $i, $section := $sections }}
+  {{ if and (gt $i 0) (eq $i $position) }}
+    {{ partial "post/listmonk_email_newsletters.html" (dict
+      "id" "middle"
+      "style" "box"
+      "title" site.Params.listmonk_mid_post_title
+      "text" site.Params.listmonk_mid_post_text) }}
+  {{ end }}
+  {{ $section | safeHTML }}
+{{ end }}

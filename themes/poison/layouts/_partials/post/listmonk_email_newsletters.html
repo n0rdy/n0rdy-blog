@@ -1,24 +1,25 @@
-<hr>
-<div class="newsletters">
+{{ $style := .style | default "line" }}
+{{ if eq $style "line" }}<hr>{{ end }}
+<div class="newsletters newsletters-{{ $style }}">
     <div class="help-block-for-success" role="status"></div>
     <div class="help-block-for-error" role="alert"></div>
-    <form method="post" action="{{ .Site.Params.listmonk_host }}/subscription/form">
-        <label for="email-subscription-input">{{ .Site.Params.listmonk_subscription_form_text | default "Subscribe to my newsletters" }}</label>
-        <input type="email" id="email-subscription-input" name="email" placeholder="Email address" required />
-        <input type="hidden" name="l" value="{{ .Site.Params.listmonk_subscription_list_uiid }}" />
-        <button type="submit">Subscribe</button>
-        <altcha-widget challengeurl="{{ .Site.Params.listmonk_host }}/api/public/captcha/altcha" floating hidelogo hidefooter></altcha-widget>
+    <form method="post" action="{{ site.Params.listmonk_host }}/subscription/form">
+        <label for="email-subscription-input-{{ .id }}">{{ with .title }}<strong>{{ . }}</strong> {{ end }}{{ .text | default site.Params.listmonk_subscription_form_text | default "Subscribe to my newsletters" }}</label>
+        <input type="email" id="email-subscription-input-{{ .id }}" name="email" placeholder="Email address" required />
+        <input type="text" class="nonce" name="nonce" value="" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other" />
+        <input type="hidden" name="l" value="{{ site.Params.listmonk_subscription_list_uiid }}" />
+        <button type="submit">{{ .button | default "Subscribe" }}</button>
+        <altcha-widget challengeurl="{{ site.Params.listmonk_host }}/api/public/captcha/altcha" floating hidelogo hidefooter></altcha-widget>
     </form>
-    <script type="module" src="{{ .Site.Params.listmonk_host }}/public/static/altcha.umd.js" async></script>
+    <script type="module" src="{{ site.Params.listmonk_host }}/public/static/altcha.umd.js" async></script>
     <script>
       (() => {
-        const successMessage = {{ .Site.Params.listmonk_subscription_success_message | default "Thanks for subscribing" }};
-        const errorMessage = {{ .Site.Params.listmonk_subscription_error_message | default "Sorry, something went wrong. Please, try again" }};
+        const successMessage = {{ site.Params.listmonk_subscription_success_message | default "Thanks for subscribing" }};
+        const errorMessage = {{ site.Params.listmonk_subscription_error_message | default "Sorry, something went wrong. Please, try again" }};
 
         const container = document.currentScript.parentElement;
         const form = container.querySelector('form');
         const button = form.querySelector('button');
-        const successBlock = container.querySelector('.help-block-for-success');
         const errorBlock = container.querySelector('.help-block-for-error');
 
         const showError = () => {
@@ -45,9 +46,13 @@
             if (!response.ok) {
               throw new Error(response.status);
             }
-            successBlock.textContent = successMessage;
-            successBlock.classList.add('help-block-show');
-            form.classList.add('email-subscription-form-hide');
+            errorBlock.classList.remove('help-block-show');
+            document.querySelectorAll('.newsletters').forEach((el) => {
+              const block = el.querySelector('.help-block-for-success');
+              block.textContent = successMessage;
+              block.classList.add('help-block-show');
+              el.querySelector('form').classList.add('email-subscription-form-hide');
+            });
           }).catch(() => {
             showError();
             button.disabled = false;

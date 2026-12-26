@@ -20,7 +20,7 @@ pluralizelisttitles = false
         {Name = "Posts", URL = "/posts/", Pre = "Recent", HasChildren = false},
         {Name = "About", URL = "/about/", HasChildren = false},
         {Name = "My Products", URL = "/my-products/", HasChildren = false},
-        {Name = "Subscribe", URL = "https://mail.n0rdy.foo/subscription/form", External = true, HasChildren = false},
+        {Name = "Subscribe", URL = "/subscribe/", HasChildren = false},
     ]
 
     # Giscus
@@ -41,6 +41,10 @@ pluralizelisttitles = false
     listmonk_host = "https://mail.n0rdy.foo"
     listmonk_subscription_list_uiid = "3ba79b71-880f-417d-9587-d388b62e0986"
     listmonk_subscription_form_text = "Receive an email once a new post is published"
+    listmonk_mid_post_title = "Enjoying this one so far?"
+    listmonk_mid_post_text = "I write longreads and share my thoughts on software. Get the next one by email."
+    listmonk_post_end_title = "Enjoyed this one?"
+    listmonk_post_end_text = "I write longreads and share my thoughts on software. Get the next one by email."
     listmonk_subscription_success_message = "You are subscribed =) You will receive an email once a new post is published."
     listmonk_subscription_error_message = "Something went wrong =( Please, try again later."
 

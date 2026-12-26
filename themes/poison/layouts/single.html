@@ -1,9 +1,15 @@
 {{ define "main" -}}
 <div class="post">
   {{ partial "post/info.html" . }}
-  {{ .Content }}
   {{ if (.Site.Params.listmonk) }}
-    {{ partial "post/listmonk_email_newsletters.html" . }}
+    {{ partial "post/content_with_subscription.html" . }}
+    {{ partial "post/listmonk_email_newsletters.html" (dict
+      "id" "end"
+      "style" "box"
+      "title" .Site.Params.listmonk_post_end_title
+      "text" .Site.Params.listmonk_post_end_text) }}
+  {{ else }}
+    {{ .Content }}
   {{ end }}
   {{ partial "post/navigation.html" . }}
   {{ if or (.Site.Params.giscus) (.Site.Params.remark42) (.Site.Config.Services.Disqus.Shortname) }}

@@ -186,9 +186,22 @@ body.dark-theme .newsletters .help-block-for-success {
     align-items: center;
     justify-content: center;
 }
+.newsletters-box {
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--table-border-color);
+    border-radius: 0.5rem;
+}
+.newsletters-plain {
+    margin: 1.5rem 0;
+}
 .newsletters label {
     margin: 0.25rem 1rem 0.25rem 0;
     text-align: center;
+}
+.newsletters-box label {
+    flex-basis: 100%;
+    margin: 0 0 0.75rem 0;
 }
 .newsletters input[type="email"] {
     margin: 0.25rem 1rem 0.25rem 0;
@@ -196,6 +209,9 @@ body.dark-theme .newsletters .help-block-for-success {
     padding: 0.25rem 0.5rem;
     border: 1px solid var(--text-color);
     border-radius: 0.25rem;
+}
+.newsletters .nonce {
+    display: none;
 }
 .newsletters button {
     background-color: transparent;

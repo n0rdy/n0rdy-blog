@@ -1235,7 +1235,7 @@ Before wrapping the ["Go concurrency simplified" series](https://n0rdy.foo/serie
 
 It is time to wrap up the ["Go concurrency simplified" series](https://n0rdy.foo/series/go-concurrency-simplified). It was quite a journey, and I'm more than happy that we've made it through together. I hope you've learned a lot and are ready to write a concurrent program on your own using the knowledge from this series.
 
-Even though it's the end of this series, there will be more posts about different concepts of software engineering and tech, including (but not limited to) different parts of the Go concurrency concepts. If you don't want to miss out on my future publications, consider subscribing to [my newsletter](https://mail.n0rdy.foo/subscription/form) to stay tuned and get my new posts delivered right to your email inbox. 
+Even though it's the end of this series, there will be more posts about different concepts of software engineering and tech, including (but not limited to) different parts of the Go concurrency concepts. If you don't want to miss out on my future publications, consider subscribing to [my newsletter](/subscribe/) to stay tuned and get my new posts delivered right to your email inbox. 
 
 Also, you can find me on [X/Twitter](https://twitter.com/_n0rdy_), [Mastodon,](https://me.dm/@n0rdy) and [Bluesky](https://bsky.app/profile/n0rdy.bsky.social).
 
